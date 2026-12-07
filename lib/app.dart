@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:smart_electronics/pages/login_page.dart';
+
+import 'package:smart_electronics/pages/sign_up_page.dart';
 
 
 class MyApp extends StatelessWidget {
@@ -11,7 +12,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Smart Electronics',
-      home: const LoginPage ()
+      home: const SignUpPage()
     );
   }
 }

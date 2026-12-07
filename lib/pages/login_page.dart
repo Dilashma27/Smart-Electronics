@@ -26,8 +26,6 @@ class _LoginPageState extends State<LoginPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Header Section
-
                 const SizedBox(height: 5),
 
                 const Text(
@@ -54,7 +52,7 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(height: 7),
 
                 const Text(
-                  'Sign in to access your orders, wishlist, and\nrecommendations.',
+                  'Sign in to access your orders, wishlist, and \nrecommendations.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
@@ -64,8 +62,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 const SizedBox(height: 20),
-
-                // Customer and Admin Selection
+                
                 Container(
                   height: 42,
                   padding: const EdgeInsets.all(3),
@@ -78,8 +75,7 @@ class _LoginPageState extends State<LoginPage> {
                   child: Row(
                     children: [
                       // Customer Button
-
-                      Expanded(
+                       Expanded(
                         child: GestureDetector(
                           onTap: () {
                             setState(() {
@@ -149,8 +145,6 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(height: 20),
 
                 const SizedBox(height: 10),
-
-                // Email Address Label
                 const Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -164,9 +158,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 const SizedBox(height: 8),
-
-                // Email Address Input
-                TextField(
+                  TextField(
                   keyboardType: TextInputType.emailAddress,
 
                   decoration: InputDecoration(
@@ -263,13 +255,9 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 const SizedBox(height: 8),
-
-                // Remember Me and Forgot Password
-                Row(
+                  Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Remember Me Checkbox
-
                     Row(
                       children: [
                         SizedBox(
@@ -278,7 +266,6 @@ class _LoginPageState extends State<LoginPage> {
                             value: rememberMe,
 
                             activeColor: const Color(0xFF2563EB),
-
                             visualDensity: VisualDensity.compact,
 
                             onChanged: (value) {
@@ -299,10 +286,9 @@ class _LoginPageState extends State<LoginPage> {
                       ],
                     ),
 
-                    // Forgot Password
                     GestureDetector(
                       onTap: () {
-                        // Forgot password functionality
+                        
                       },
 
                       child: const Text(
@@ -319,14 +305,13 @@ class _LoginPageState extends State<LoginPage> {
 
                 const SizedBox(height: 20),
 
-                // Sign In Button
                 SizedBox(
                   width: double.infinity,
                   height: 48,
 
                   child: ElevatedButton(
                     onPressed: () {
-                      // Sign In functionality will be added later
+                     
                     },
 
                     style: ElevatedButton.styleFrom(
@@ -358,41 +343,42 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                 ),
-                
 
                 const SizedBox(height: 18),
-                // Google Sign-In Button
-SizedBox(
-  width: double.infinity,
-  height: 48,
-  child: OutlinedButton(
-    onPressed: () {
-      // Google Sign-In functionality will be added later
-    },
-    style: OutlinedButton.styleFrom(
-      foregroundColor: const Color(0xFF172B4D),
-      side: const BorderSide(color: Color(0xFFD9DEE8)),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: const [
-        // Icon(Icons.g_mobiledata, size: 26),
-        SizedBox(width: 8),
-        Text(
-          'Continue with Google',
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    ),
-  ),
-),
-const SizedBox(height: 20),
+
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: OutlinedButton(
+                    onPressed: () {},
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF172B4D),
+                      side: const BorderSide(color: Color(0xFFD9DEE8)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.network(
+                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP0LqqItjj6kjPy2bhfx_Cs3kIqIEesiN8aMbEXoL-zw&s',
+                          width: 20,
+                          height: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        const Text(
+                          'Continue with Google',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
               ],
             ),
           ),
