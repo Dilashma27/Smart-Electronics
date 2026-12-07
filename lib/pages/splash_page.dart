@@ -47,7 +47,6 @@ class _SplashPageState extends State<SplashPage> {
               ),
               const SizedBox(height: 25),
 
-              // App Name
               const Text(
                 'Smart Electronics',
                 style: TextStyle(
@@ -58,8 +57,7 @@ class _SplashPageState extends State<SplashPage> {
               ),
 
               const SizedBox(height: 10),
-
-              // Tagline
+              
               const Text(
                 'Your Everyday Tech Store',
                 style: TextStyle(

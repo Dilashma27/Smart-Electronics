@@ -1,5 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_electronics/pages/sign_up_page.dart';
 
 class LoginPage extends StatefulWidget {
   const new({super.key});
@@ -62,7 +63,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 const SizedBox(height: 20),
-                
+
                 Container(
                   height: 42,
                   padding: const EdgeInsets.all(3),
@@ -75,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
                   child: Row(
                     children: [
                       // Customer Button
-                       Expanded(
+                      Expanded(
                         child: GestureDetector(
                           onTap: () {
                             setState(() {
@@ -158,7 +159,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 const SizedBox(height: 8),
-                  TextField(
+                TextField(
                   keyboardType: TextInputType.emailAddress,
 
                   decoration: InputDecoration(
@@ -255,7 +256,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 const SizedBox(height: 8),
-                  Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
@@ -287,9 +288,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
 
                     GestureDetector(
-                      onTap: () {
-                        
-                      },
+                      onTap: () {},
 
                       child: const Text(
                         'Forgot password?',
@@ -310,9 +309,7 @@ class _LoginPageState extends State<LoginPage> {
                   height: 48,
 
                   child: ElevatedButton(
-                    onPressed: () {
-                     
-                    },
+                    onPressed: () {},
 
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Color(0xFF2563EB),
@@ -342,6 +339,29 @@ class _LoginPageState extends State<LoginPage> {
                       ],
                     ),
                   ),
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    const Expanded(
+                      child: Divider(color: Color(0xFFE2E6F0), thickness: 1),
+                    ),
+
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: Text(
+                        'or continue with',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF555B68),
+                        ),
+                      ),
+                    ),
+
+                    const Expanded(
+                      child: Divider(color: Color(0xFFE2E6F0), thickness: 1),
+                    ),
+                  ],
                 ),
 
                 const SizedBox(height: 18),
@@ -378,6 +398,37 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 20),
+                Center(
+                  child: RichText(
+                    text: TextSpan(
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Color(0xFF555B68),
+                      ),
+                      children: [
+                        const TextSpan(text: "Don't have an account? "),
+                        TextSpan(
+                          text: 'Sign up',
+                          style: const TextStyle(
+                            color: Color(0xFF2864E8),
+                            fontWeight: FontWeight.bold,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const SignUpPage(),
+                                ),
+                              );
+                            },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
                 const SizedBox(height: 20),
               ],
             ),

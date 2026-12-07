@@ -17,6 +17,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
   Widget _buildInputField({
     required String label,
+    String? hintText,
     IconData? icon,
     bool obscureText = false,
     VoidCallback? onVisibilityToggle,
@@ -37,6 +38,11 @@ class _SignUpPageState extends State<SignUpPage> {
           obscureText: obscureText,
           style: const TextStyle(fontSize: 13, color: Color(0xFF252A35)),
           decoration: InputDecoration(
+            hintText: hintText,
+             hintStyle: const TextStyle(
+            fontSize: 13,
+            color: Color(0xFF999999),
+          ),
             isDense: true,
             prefixIcon: icon == null
                 ? null
@@ -114,21 +120,25 @@ class _SignUpPageState extends State<SignUpPage> {
                   children: [
                     _buildInputField(
                       label: 'Full Name',
+                      hintText: 'Enter your full name',
                       icon: Icons.person_outline,
                     ),
                     const SizedBox(height: 16),
                     _buildInputField(
                       label: 'Email Address',
+                      hintText: 'Enter your email address',
                       icon: Icons.email_outlined,
                     ),
                     const SizedBox(height: 16),
                     _buildInputField(
                       label: 'Phone Number',
+                      hintText: 'Enter your phone number',
                       icon: Icons.phone_outlined,
                     ),
                     const SizedBox(height: 16),
                     _buildInputField(
                       label: 'Password',
+                      hintText: 'Enter your password',
                       obscureText: _obscurePassword,
                       onVisibilityToggle: () =>
                           setState(() => _obscurePassword = !_obscurePassword),
@@ -136,6 +146,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     const SizedBox(height: 16),
                     _buildInputField(
                       label: 'Confirm Password',
+                      hintText: 'Enter your confirm password',
                       obscureText: _obscureConfirmPassword,
                       onVisibilityToggle: () => setState(
                         () => _obscureConfirmPassword =
