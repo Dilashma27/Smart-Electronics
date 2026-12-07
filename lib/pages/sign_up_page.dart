@@ -1,8 +1,10 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_electronics/pages/login_page.dart';
 
 class SignUpPage extends StatefulWidget {
-  const new({super.key});
+  const SignUpPage({super.key});
 
   @override
   State<SignUpPage> createState() => _SignUpPageState();
@@ -13,10 +15,9 @@ class _SignUpPageState extends State<SignUpPage> {
   bool _obscureConfirmPassword = true;
   bool _agreeToTerms = false;
 
-  Widget buildInputField({
+  Widget _buildInputField({
     required String label,
     IconData? icon,
-    bool isPassword = false,
     bool obscureText = false,
     VoidCallback? onVisibilityToggle,
   }) {
@@ -39,22 +40,25 @@ class _SignUpPageState extends State<SignUpPage> {
             isDense: true,
             prefixIcon: icon == null
                 ? null
-                : Icon(icon, size: 18, color: Colors.blueGrey),
+                : Icon(
+                    icon,
+                    size: 18,
+                    color: const Color.fromARGB(255, 104, 178, 215),
+                  ),
             prefixIconConstraints: const BoxConstraints(
               minWidth: 40,
               minHeight: 40,
             ),
-
-            suffixIcon: isPassword
-                ? IconButton(
+            suffixIcon: onVisibilityToggle == null
+                ? null
+                : IconButton(
                     icon: Icon(
                       obscureText
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
                     ),
                     onPressed: onVisibilityToggle,
-                  )
-                : null,
+                  ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
@@ -108,43 +112,37 @@ class _SignUpPageState extends State<SignUpPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    buildInputField(
+                    _buildInputField(
                       label: 'Full Name',
                       icon: Icons.person_outline,
                     ),
                     const SizedBox(height: 16),
-                    buildInputField(
+                    _buildInputField(
                       label: 'Email Address',
                       icon: Icons.email_outlined,
                     ),
                     const SizedBox(height: 16),
-                    buildInputField(
+                    _buildInputField(
                       label: 'Phone Number',
                       icon: Icons.phone_outlined,
                     ),
                     const SizedBox(height: 16),
-                    buildInputField(
+                    _buildInputField(
                       label: 'Password',
-
-                      isPassword: true,
                       obscureText: _obscurePassword,
                       onVisibilityToggle: () =>
                           setState(() => _obscurePassword = !_obscurePassword),
                     ),
-
                     const SizedBox(height: 16),
-                    buildInputField(
+                    _buildInputField(
                       label: 'Confirm Password',
-                      isPassword: true,
                       obscureText: _obscureConfirmPassword,
                       onVisibilityToggle: () => setState(
-                        () =>
-                            _obscureConfirmPassword = !_obscureConfirmPassword,
+                        () => _obscureConfirmPassword =
+                            !_obscureConfirmPassword,
                       ),
                     ),
-
                     const SizedBox(height: 18),
-
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -195,50 +193,40 @@ class _SignUpPageState extends State<SignUpPage> {
                                   ),
                                 ),
                               ),
-
-                              const SizedBox(height: 30),
-
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 1,
-                                ),
-                                child: SizedBox(
-                                  width: double.infinity,
-                                  height: 46,
-                                  child: ElevatedButton(
-                                    onPressed: _agreeToTerms ? () {} : null,
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color(0xFF2864E8),
-                                      foregroundColor: Colors.white,
-                                      disabledBackgroundColor:
-                                          Colors.grey.shade400,
-                                      elevation: 0,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: const [
-                                        Text(
-                                          'Sign Up',
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        SizedBox(width: 8),
-                                        Icon(Icons.arrow_forward, size: 17),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
                             ],
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 20),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 48,
+                      child: ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF2864E8),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Text(
+                              'Sign Up',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            SizedBox(width: 8),
+                            Icon(Icons.arrow_forward, size: 17),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -246,16 +234,28 @@ class _SignUpPageState extends State<SignUpPage> {
               const SizedBox(height: 14),
               Center(
                 child: RichText(
-                  text: const TextSpan(
-                    style: TextStyle(fontSize: 13, color: Color(0xFF555B68)),
+                  text: TextSpan(
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Color(0xFF555B68),
+                    ),
                     children: [
-                      TextSpan(text: 'Already have an account? '),
+                      const TextSpan(text: 'Already have an account? '),
                       TextSpan(
-                        text: 'Sign in',
-                        style: TextStyle(
+                        text: 'Sign In',
+                        style: const TextStyle(
                           color: Color(0xFF2864E8),
                           fontWeight: FontWeight.bold,
                         ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const LoginPage(),
+                              ),
+                            );
+                          },
                       ),
                     ],
                   ),
