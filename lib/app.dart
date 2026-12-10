@@ -1,10 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_electronics/pages/login_page.dart';
-
-import 'package:smart_electronics/pages/userdashboard_page.dart';
-
-
+import 'package:smart_electronics/pages/splash_page.dart';
 
 class MyApp extends StatelessWidget {
   const new({super.key});
@@ -14,7 +11,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Smart Electronics',
-      home: const UserdashboardPage(),
+      home: const SplashPage(),
       routes : {
         '/login':(context) => const LoginPage(),
       }

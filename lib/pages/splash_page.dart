@@ -1,6 +1,5 @@
-
 import 'package:material_ui/material_ui.dart';
-import 'package:smart_electronics/pages/login_page.dart';
+import 'package:smart_electronics/pages/onboarding_page.dart';
 
 class SplashPage extends StatefulWidget {
   const new({super.key});
@@ -18,7 +17,7 @@ class _SplashPageState extends State<SplashPage> {
       if(!mounted) return;
 
       Navigator.pushReplacement(context,
-       MaterialPageRoute(builder: (context) => const LoginPage(),
+       MaterialPageRoute(builder: (context) => const OnboardingPage(),
        ),
        );
     });
@@ -42,7 +41,7 @@ class _SplashPageState extends State<SplashPage> {
                 ),
                 child: Image.asset(
                   'assets/images/smart_electro_logo.png',
-                  fit: BoxFit.contain,
+                 
                 ),
               ),
               const SizedBox(height: 25),

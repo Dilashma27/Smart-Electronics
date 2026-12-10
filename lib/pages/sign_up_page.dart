@@ -1,5 +1,4 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_electronics/pages/login_page.dart';
 
@@ -22,6 +21,52 @@ class _SignUpPageState extends State<SignUpPage> {
     bool obscureText = false,
     VoidCallback? onVisibilityToggle,
   }) {
+    InputDecoration inputDecoration = InputDecoration(
+      hintText: hintText,
+      hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF999999)),
+      isDense: true,
+
+      prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: Color(0xFFB8BEC8)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: Color(0xFF2864E8)),
+      ),
+      contentPadding: const EdgeInsets.symmetric(vertical: 12),
+    );
+    if (icon != null) {
+      inputDecoration = inputDecoration.copyWith(
+        prefixIcon: Icon(
+          icon,
+          size: 18,
+          color: const Color.fromARGB(255, 104, 178, 215),
+        ),
+      );
+    }
+
+    Widget? suffixIcon;
+    if (onVisibilityToggle != null) {
+      IconData visibilityIcon;
+
+      if (obscureText == true) {
+        visibilityIcon = Icons.visibility_off_outlined;
+      } else {
+        visibilityIcon = Icons.visibility_outlined;
+      }
+      suffixIcon = IconButton(
+        icon: Icon(visibilityIcon),
+        onPressed: onVisibilityToggle,
+      );
+    }
+    inputDecoration = inputDecoration.copyWith(suffixIcon: suffixIcon);
+    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -34,51 +79,11 @@ class _SignUpPageState extends State<SignUpPage> {
           ),
         ),
         const SizedBox(height: 8),
+
         TextField(
           obscureText: obscureText,
           style: const TextStyle(fontSize: 13, color: Color(0xFF252A35)),
-          decoration: InputDecoration(
-            hintText: hintText,
-             hintStyle: const TextStyle(
-            fontSize: 13,
-            color: Color(0xFF999999),
-          ),
-            isDense: true,
-            prefixIcon: icon == null
-                ? null
-                : Icon(
-                    icon,
-                    size: 18,
-                    color: const Color.fromARGB(255, 104, 178, 215),
-                  ),
-            prefixIconConstraints: const BoxConstraints(
-              minWidth: 40,
-              minHeight: 40,
-            ),
-            suffixIcon: onVisibilityToggle == null
-                ? null
-                : IconButton(
-                    icon: Icon(
-                      obscureText
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                    ),
-                    onPressed: onVisibilityToggle,
-                  ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFFB8BEC8)),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFF2864E8)),
-            ),
-            contentPadding: const EdgeInsets.symmetric(vertical: 12),
-          ),
+          decoration: inputDecoration,
         ),
       ],
     );
@@ -121,19 +126,16 @@ class _SignUpPageState extends State<SignUpPage> {
                     _buildInputField(
                       label: 'Full Name',
                       hintText: 'Enter your full name',
-                      icon: Icons.person_outline,
                     ),
                     const SizedBox(height: 16),
                     _buildInputField(
                       label: 'Email Address',
                       hintText: 'Enter your email address',
-                      icon: Icons.email_outlined,
                     ),
                     const SizedBox(height: 16),
                     _buildInputField(
                       label: 'Phone Number',
                       hintText: 'Enter your phone number',
-                      icon: Icons.phone_outlined,
                     ),
                     const SizedBox(height: 16),
                     _buildInputField(
@@ -149,8 +151,8 @@ class _SignUpPageState extends State<SignUpPage> {
                       hintText: 'Enter your confirm password',
                       obscureText: _obscureConfirmPassword,
                       onVisibilityToggle: () => setState(
-                        () => _obscureConfirmPassword =
-                            !_obscureConfirmPassword,
+                        () =>
+                            _obscureConfirmPassword = !_obscureConfirmPassword,
                       ),
                     ),
                     const SizedBox(height: 18),

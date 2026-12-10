@@ -16,6 +16,26 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    Color customerColor;
+    if (isCustomer == true) {
+      customerColor = Colors.white;
+    } else {
+      customerColor = Colors.transparent;
+    }
+
+    Color adminColor;
+    if (isCustomer == false) {
+      adminColor = Colors.white;
+    } else {
+      adminColor = Colors.transparent;
+    }
+
+    IconData passwordIcon;
+    if(isPasswordVisible == true) {
+      passwordIcon = Icons.visibility;
+    }else{
+      passwordIcon = Icons.visibility_off;
+    }
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FC),
 
@@ -75,7 +95,6 @@ class _LoginPageState extends State<LoginPage> {
 
                   child: Row(
                     children: [
-                      // Customer Button
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
@@ -88,10 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                             alignment: Alignment.center,
 
                             decoration: BoxDecoration(
-                              color: isCustomer
-                                  ? Colors.white
-                                  : Colors.transparent,
-
+                              color: customerColor,
                               borderRadius: BorderRadius.circular(30),
                             ),
 
@@ -107,13 +123,11 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
 
-                      // Admin Button
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
                             setState(() {
                               isCustomer = false;
-                              bool isPasswordVisible = false;
                             });
                           },
 
@@ -121,10 +135,7 @@ class _LoginPageState extends State<LoginPage> {
                             alignment: Alignment.center,
 
                             decoration: BoxDecoration(
-                              color: !isCustomer
-                                  ? Colors.white
-                                  : Colors.transparent,
-
+                              color: adminColor,
                               borderRadius: BorderRadius.circular(30),
                             ),
 
@@ -206,10 +217,9 @@ class _LoginPageState extends State<LoginPage> {
                 ),
 
                 const SizedBox(height: 8),
-
-                // Password Input
                 TextField(
                   obscureText: !isPasswordVisible,
+                  
 
                   decoration: InputDecoration(
                     hintText: 'Enter your password',
@@ -229,9 +239,7 @@ class _LoginPageState extends State<LoginPage> {
 
                     suffixIcon: IconButton(
                       icon: Icon(
-                        isPasswordVisible
-                            ? Icons.visibility
-                            : Icons.visibility_off,
+                        passwordIcon,
                         size: 19,
                         color: const Color(0xFF737987),
                       ),
