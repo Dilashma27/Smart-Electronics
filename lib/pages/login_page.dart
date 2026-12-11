@@ -1,443 +1,196 @@
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_electronics/pages/sign_up_page.dart';
+import 'package:smart_electronics/pages/userdashboard_page.dart';
+import 'package:smart_electronics/widgets/my_button_widget.dart';
+import 'package:smart_electronics/widgets/my_textformfield_widget.dart';
 
 class LoginPage extends StatefulWidget {
-  const new({super.key});
+  const LoginPage({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
-  bool isCustomer = true;
+  final _formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
   bool isPasswordVisible = false;
   bool rememberMe = false;
 
   @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  void login() {
+    if (_formKey.currentState!.validate()) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => UserdashboardPage()),
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    Color customerColor;
-    if (isCustomer == true) {
-      customerColor = Colors.white;
-    } else {
-      customerColor = Colors.transparent;
-    }
-
-    Color adminColor;
-    if (isCustomer == false) {
-      adminColor = Colors.white;
-    } else {
-      adminColor = Colors.transparent;
-    }
-
     IconData passwordIcon;
-    if(isPasswordVisible == true) {
+
+    if (isPasswordVisible == true) {
       passwordIcon = Icons.visibility;
-    }else{
+    } else {
       passwordIcon = Icons.visibility_off;
     }
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FC),
-
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
-
+          padding: const EdgeInsets.all(30),
+          child: Form(
+            key: _formKey,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 5),
-
                 const Text(
                   'EVERYDAY COMMERCE',
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.2,
-                    color: Color(0xFF555B6E),
-                  ),
+                  style: TextStyle(fontSize: 10, letterSpacing: 1.2),
                 ),
-
                 const SizedBox(height: 8),
-
                 const Text(
                   'Welcome back',
-                  style: TextStyle(
-                    fontSize: 23,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF172033),
-                  ),
+                  style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
                 ),
-
                 const SizedBox(height: 7),
-
                 const Text(
-                  'Sign in to access your orders, wishlist, and \nrecommendations.',
+                  'Sign in to access your orders, wishlist, and\nrecommendations.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.5,
-                    color: Color(0xFF555B6E),
-                  ),
                 ),
+                const SizedBox(height: 30),
 
-                const SizedBox(height: 20),
-
-                Container(
-                  height: 42,
-                  padding: const EdgeInsets.all(3),
-
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE0E5F8),
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              isCustomer = true;
-                            });
-                          },
-
-                          child: Container(
-                            alignment: Alignment.center,
-
-                            decoration: BoxDecoration(
-                              color: customerColor,
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-
-                            child: Text(
-                              'Customer',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF172033),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              isCustomer = false;
-                            });
-                          },
-
-                          child: Container(
-                            alignment: Alignment.center,
-
-                            decoration: BoxDecoration(
-                              color: adminColor,
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-
-                            child: Text(
-                              'Admin',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF172033),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                const SizedBox(height: 10),
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Email address',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF172033),
-                    ),
-                  ),
+                  child: Text('Email address'),
                 ),
-
                 const SizedBox(height: 8),
-                TextField(
+
+                MyTextFormFieldWidget(
+                  controller: emailController,
+                  labelText: 'Enter your email address',
+                  errorText: 'Please enter your email',
                   keyboardType: TextInputType.emailAddress,
-
-                  decoration: InputDecoration(
-                    hintText: 'Enter your email address',
-
-                    hintStyle: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF858995),
-                    ),
-
-                    filled: true,
-                    fillColor: Colors.white,
-
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 16,
-                    ),
-
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Please enter your email';
+                    }
+                    if (!value.contains('@') || !value.contains('.')) {
+                      return 'Enter a valid email';
+                    }
+                    return null;
+                  },
                 ),
 
                 const SizedBox(height: 18),
-
-                // Password Label
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Password',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF172033),
-                    ),
-                  ),
+                  child: Text('Password'),
+                ),
+                const SizedBox(height: 8),
+
+                MyTextFormFieldWidget(
+                  controller: passwordController,
+                  labelText: 'Enter your password',
+                  errorText: 'Please enter your password',
+                  isObscure: !isPasswordVisible,
+                  suffixIcon: passwordIcon,
+                  onSuffixPressed: () {
+                    setState(() {
+                      isPasswordVisible = !isPasswordVisible;
+                    });
+                  },
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Please enter your password';
+                    }
+                    if (value.length < 6) {
+                      return 'Minimum 6 characters required';
+                    }
+                    return null;
+                  },
                 ),
 
-                const SizedBox(height: 8),
-                TextField(
-                  obscureText: !isPasswordVisible,
-                  
-
-                  decoration: InputDecoration(
-                    hintText: 'Enter your password',
-
-                    hintStyle: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF858995),
-                    ),
-
-                    filled: true,
-                    fillColor: Colors.white,
-
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 16,
-                    ),
-
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        passwordIcon,
-                        size: 19,
-                        color: const Color(0xFF737987),
-                      ),
-
-                      onPressed: () {
-                        setState(() {
-                          isPasswordVisible = !isPasswordVisible;
-                        });
-                      },
-                    ),
-
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 8),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
                       children: [
-                        SizedBox(
-                          height: 30,
-                          child: Checkbox(
-                            value: rememberMe,
-
-                            activeColor: const Color(0xFF2563EB),
-                            visualDensity: VisualDensity.compact,
-
-                            onChanged: (value) {
-                              setState(() {
-                                rememberMe = value!;
-                              });
-                            },
-                          ),
+                        Checkbox(
+                          value: rememberMe,
+                          onChanged: (value) {
+                            setState(() => rememberMe = value ?? false);
+                          },
                         ),
-
-                        const Text(
-                          'Remember me',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: Color(0xFF172033),
-                          ),
-                        ),
+                        const Text('Remember me'),
                       ],
                     ),
-
-                    GestureDetector(
-                      onTap: () {},
-
-                      child: const Text(
-                        'Forgot password?',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF2563EB),
-                        ),
-                      ),
+                    TextButton(
+                      onPressed: () {},
+                      child: const Text('Forgot password?'),
                     ),
                   ],
                 ),
+
+                MyButtonWidget(text: 'Sign In', onPressed: login),
 
                 const SizedBox(height: 20),
-
-                SizedBox(
-                  width: double.infinity,
-                  height: 48,
-
-                  child: ElevatedButton(
-                    onPressed: () {},
-
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFF2563EB),
-                      foregroundColor: Colors.white,
-
-                      elevation: 0,
-
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
-                        Text(
-                          'Sign In',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-
-                        SizedBox(width: 8),
-
-                        Icon(Icons.arrow_forward, size: 17),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Row(
+                const Row(
                   children: [
-                    const Expanded(
-                      child: Divider(color: Color(0xFFE2E6F0), thickness: 1),
-                    ),
-
-                    const Padding(
+                    Expanded(child: Divider()),
+                    Padding(
                       padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Text(
-                        'or continue with',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFF555B68),
-                        ),
-                      ),
+                      child: Text('or continue with'),
                     ),
-
-                    const Expanded(
-                      child: Divider(color: Color(0xFFE2E6F0), thickness: 1),
-                    ),
+                    Expanded(child: Divider()),
                   ],
                 ),
 
                 const SizedBox(height: 18),
-
                 SizedBox(
                   width: double.infinity,
                   height: 48,
                   child: OutlinedButton(
                     onPressed: () {},
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF172B4D),
-                      side: const BorderSide(color: Color(0xFFD9DEE8)),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.network(
-                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP0LqqItjj6kjPy2bhfx_Cs3kIqIEesiN8aMbEXoL-zw&s',
+                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7iq1rjeI1_G4jRG6O_uENX1rCbgsQeCAMw5ySJBerjQ&s=10',
                           width: 20,
                           height: 20,
                         ),
-                        const SizedBox(width: 8),
-                        const Text(
-                          'Continue with Google',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        const SizedBox(width: 10),
+                        const Text('Continue with Google'),
                       ],
                     ),
                   ),
                 ),
                 const SizedBox(height: 20),
-                Center(
-                  child: RichText(
-                    text: TextSpan(
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: Color(0xFF555B68),
-                      ),
-                      children: [
-                        const TextSpan(text: "Don't have an account? "),
-                        TextSpan(
-                          text: 'Sign up',
-                          style: const TextStyle(
-                            color: Color(0xFF2864E8),
-                            fontWeight: FontWeight.bold,
-                          ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => const SignUpPage(),
-                                ),
-                              );
-                            },
-                        ),
-                      ],
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text("Don't have an account?"),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const SignUpPage()),
+                        );
+                      },
+                      child: const Text('Sign up'),
                     ),
-                  ),
+                  ],
                 ),
-
-                const SizedBox(height: 20),
               ],
             ),
           ),

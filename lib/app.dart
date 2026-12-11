@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Smart Electronics',
-      home: const SplashPage(),
+      home: const LoginPage(),
       routes : {
         '/login':(context) => const LoginPage(),
       }
